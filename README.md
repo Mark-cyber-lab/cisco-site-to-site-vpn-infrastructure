@@ -30,7 +30,7 @@ Designed, built and verified a three-site enterprise network (Headquarters, Bran
 
 ## Network Design
 
-![Network Topology](../Screenshots/Topology.png)
+![Network Topology](./topology/Topology.png)
 
 ### Devices
 
@@ -195,7 +195,7 @@ ntp server 10.1.20.10
 
 Branch NTP packets leave R-BR from its WAN address, so the host-to-host ACL 110 entries shown above are what bring them into the tunnel.
 
-![NTP Synchronization](../Screenshots/NTP-synchronization.png)
+![NTP Synchronization](./screenshots/NTP-synchronization.png)
 
 ### 6. Remote access VPN (Easy VPN)
 
@@ -266,17 +266,17 @@ line vty 0 4
 
 ### Connectivity & Application Tests
 
-![Ping Test on Both Buildings from Remote](../Screenshots/Ping-test-on-both-building-from-remote.png)
+![Ping Test on Both Buildings from Remote](./screenshots/Ping-test-on-both-building-from-remote.png)
 
-![Web Connectivity on HQ Server](../Screenshots/Web-connectivity-on-HQ-server.png)
+![Web Connectivity on HQ Server](./screenshots/Web-connectivity-on-HQ-server.png)
 
 ### SSH Verification
 
-![SSH Connectivity on Branch Building](../Screenshots/SSH-connectivity-on-branch-building.png)
+![SSH Connectivity on Branch Building](./screenshots/SSH-connectivity-on-branch-building.png)
 
-![SSH from HQ to Branch Building](../Screenshots/SSH-from-HQ-to-branch-building.png)
+![SSH from HQ to Branch Building](./screenshots/SSH-from-HQ-to-branch-building.png)
 
-![SSH from Remote to Branch Building](../Screenshots/SSH-from-remote-to-branch-building.png)
+![SSH from Remote to Branch Building](./screenshots/SSH-from-remote-to-branch-building.png)
 
 ## Challenges and Solutions
 
