@@ -1,0 +1,125 @@
+!
+version 15.1
+service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R-BR
+!
+!
+!
+enable secret 5 <HASH-REDACTED>
+!
+!
+ip dhcp excluded-address 10.2.10.1 10.2.10.20
+!
+ip dhcp pool BRANCH-POOL
+ network 10.2.10.0 255.255.255.0
+ default-router 10.2.10.1
+ dns-server 10.1.20.10
+clock timezone UTC 8
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+username macky secret 5 <HASH-REDACTED>
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524S6WE-
+license boot module c2900 technology-package securityk9
+!
+!
+!
+crypto isakmp policy 10
+ encr aes
+ authentication pre-share
+ group 2
+!
+crypto isakmp key <PSK> address 203.0.113.1
+!
+!
+!
+crypto ipsec transform-set TS esp-aes esp-sha-hmac
+!
+crypto map CMAP 10 ipsec-isakmp 
+ set peer 203.0.113.1
+ set transform-set TS 
+ match address 110
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name port.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 10.2.10.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 198.51.100.1 255.255.255.252
+ duplex auto
+ speed auto
+ crypto map CMAP
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 198.51.100.2 
+!
+ip flow-export version 9
+!
+!
+access-list 110 permit ip 10.2.10.0 0.0.0.255 10.1.0.0 0.0.255.255
+access-list 110 permit ip host 198.51.100.1 host 10.1.20.10
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ exec-timeout 5 0
+ login local
+ transport input ssh
+ transport output ssh
+line vty 5 15
+ exec-timeout 5 0
+ login local
+ transport input ssh
+ transport output ssh
+!
+!
+ntp authentication-key 1 md5 <NTP-KEY>
+ntp authenticate
+ntp trusted-key 1
+ntp server 10.1.20.10
+!
+end
